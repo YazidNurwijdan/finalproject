@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastForEcu - Catalog</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>ECU Database Catalog</h1>
+    <div class="grid">
+        <% ecus.forEach(ecu => { %>
+            <div class="card">
+                <img src="/images/<%= ecu.image_name %>" alt="ECU" style="width:200px;">
+                <h3><%= ecu.name %></h3>
+                <p>Price: Rp<%= ecu.price %></p>
+                <button onclick="location.href='/register'">Get Access</button>
+            </div>
+        <% }) %>
+    </div>
+</body>
+</html>
