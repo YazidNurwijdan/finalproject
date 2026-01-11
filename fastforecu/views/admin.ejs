@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - FastForEcu</title>
+</head>
+<body>
+    <h1>Daftar User Terdaftar</h1>
+    <table border="1" cellpadding="10" style="color: black; background: white;">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>API Key Status</th>
+        </tr>
+        <% users.forEach(user => { %>
+            <tr>
+                <td><%= user.id %></td>
+                <td><%= user.username %></td>
+                <td><%= user.email %></td>
+                <td><%= user.api_key %></td>
+            </tr>
+        <% }) %>
+    </table>
+    <br>
+    <a href="/">Kembali ke Katalog</a>
+</body>
+</html>
+
+<% users.forEach(user => { %>
+    <tr>
+        <td><%= user.id %></td>
+        <td><%= user.username %></td>
+        <td><%= user.email %></td>
+        <td>
+            <strong><%= user.api_key %></strong>
+            <form action="/admin/generate-key/<%= user.id %>" method="POST" style="display:inline;">
+                <button type="submit">Aktifkan / Beri Key</button>
+            </form>
+        </td>
+    </tr>
+<% }) %>
